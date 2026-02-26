@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S2GRUPO · Employer Brand Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow:wght@300;400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────── */
+:root {
+  --lime:   #CAFF00;
+  --black:  #080808;
+  --white:  #F5F5F0;
+  --grey:   #1A1A1A;
+  --grey2:  #252525;
+  --grey3:  #333333;
+  --muted:  #888888;
+  --dim:    #444444;
+  --red:    #FF3B30;
+
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body:    'Barlow', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  2rem;
+  --space-lg:  4rem;
+  --space-xl:  7rem;
+  --space-2xl: 12rem;
+
+  --radius: 0px;
+  --border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ─────────────────────────────────────────
+   RESET + BASE
+───────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.5;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--lime);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease;
+  mix-blend-mode: difference;
+}
+.cursor.hover { width: 40px; height: 40px; }
+
+/* ─────────────────────────────────────────
+   SCROLLBAR
+───────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--lime); }
+
+/* ─────────────────────────────────────────
+   UTILITY
+───────────────────────────────────────── */
+.u-lime  { color: var(--lime); }
+.u-muted { color: var(--muted); }
+.u-mono  {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.u-overline {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.u-overline::before {
+  content: '';
+  display: block;
+  width: 1.5rem;
+  height: 1px;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+.u-border-t { border-top: var(--border); }
+.u-border-b { border-bottom: var(--border); }
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1),
+              transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.in { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* ─────────────────────────────────────────
+   NAV
+───────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-md);
+  border-bottom: var(--border);
+  background: rgba(8,8,8,0.92);
+  backdrop-filter: blur(16px);
+}
+
+.nav-brand {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  color: var(--lime);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: var(--space-lg);
+}
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--lime); }
+
+.nav-cta {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--lime);
+  color: var(--black);
+  padding: 0.45rem 1.25rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-cta:hover { background: var(--white); }
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+.hero {
+  min-height: 100svh;
+  padding: 56px 0 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Marquee ticker at very top below nav */
+.hero-ticker {
+  border-bottom: var(--border);
+  background: var(--lime);
+  overflow: hidden;
+  height: 36px;
+  display: flex;
+  align-items: center;
+}
+.hero-ticker-track {
+  display: flex;
+  gap: 0;
+  animation: ticker 18s linear infinite;
+  white-space: nowrap;
+}
+.hero-ticker-item {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--black);
+  padding: 0 3rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+.hero-ticker-item::after {
+  content: '·';
+  color: rgba(0,0,0,0.3);
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Hero main */
+.hero-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100svh - 56px - 36px);
+}
+
+.hero-left {
+  padding: var(--space-xl) var(--space-md) var(--space-xl) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: var(--border);
+}
+
+.hero-hook-label {
+  margin-bottom: var(--space-lg);
+}
+
+.hero-hook {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-lg);
+}
+
+.hero-hook .big-line {
+  display: block;
+  color: var(--white);
+}
+.hero-hook .lime-line {
+  display: block;
+  color: var(--lime);
+}
+.hero-hook .italic-line {
+  display: block;
+  font-style: italic;
+  color: var(--white);
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 460px;
+  border-left: 2px solid var(--lime);
+  padding-left: 1.25rem;
+  margin-bottom: var(--space-lg);
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-byline {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+  line-height: 2;
+}
+
+.hero-cta-group { display: flex; gap: 1rem; align-items: center; }
+
+.btn-primary {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--lime);
+  color: var(--black);
+  padding: 0.85rem 2.25rem;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--white); }
+
+.btn-ghost {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.btn-ghost:hover { color: var(--lime); }
+
+/* Hero right: stat wall */
+.hero-right {
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+}
+.hero-stat-cell {
+  border-bottom: var(--border);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+}
+.hero-stat-cell:last-child { border-bottom: none; }
+
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4rem, 8vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  transition: color 0.3s;
+}
+.hero-stat-cell:hover .hero-stat-num { color: var(--lime); }
+.hero-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+/* ─────────────────────────────────────────
+   SECTION WRAPPER
+───────────────────────────────────────── */
+.section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.section-full {
+  padding: var(--space-xl) var(--space-md);
+  border-top: var(--border);
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: var(--space-xl);
+}
+.section-index {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+/* ─────────────────────────────────────────
+   EMPATHY SECTION
+───────────────────────────────────────── */
+.empathy-wrap {
+  border-top: var(--border);
+  background: var(--black);
+}
+
+.empathy-intro {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md) var(--space-lg);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-xl);
+  align-items: end;
+  border-bottom: var(--border);
+}
+
+.empathy-intro-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 5vw, 5rem);
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.empathy-intro-body {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 580px;
+}
+.empathy-intro-body strong { color: var(--white); font-weight: 400; }
+
+.empathy-cols {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.empathy-col {
+  padding: var(--space-lg) var(--space-md);
+  position: relative;
+}
+.empathy-col:first-child { border-right: var(--border); }
+
+.empathy-col-tag {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid;
+  display: inline-block;
+  margin-bottom: var(--space-md);
+}
+.empathy-col.a .empathy-col-tag { color: var(--lime); border-color: var(--lime); }
+.empathy-col.b .empathy-col-tag { color: #FF8C42; border-color: #FF8C42; }
+
+.empathy-col-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 3rem;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.empathy-col.a .empathy-col-name { color: var(--lime); }
+.empathy-col.b .empathy-col-name { color: #FF8C42; }
+
+.empathy-col-role {
+  font-size: 0.8rem;
+  color: var(--dim);
+  margin-bottom: var(--space-lg);
+}
+
+.empathy-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.empathy-row { border-top: var(--border); padding-top: var(--space-sm); }
+.empathy-row-key {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 0.5rem;
+}
+.empathy-row-val {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.empathy-row-val strong { color: var(--white); font-weight: 400; }
+
+.empathy-trigger {
+  margin-top: var(--space-lg);
+  background: var(--grey);
+  padding: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.7;
+  border-top: 2px solid;
+}
+.empathy-col.a .empathy-trigger { border-color: var(--lime); }
+.empathy-col.b .empathy-trigger { border-color: #FF8C42; }
+.empathy-trigger strong { color: var(--white); font-weight: 500; }
+
+.insight-strip {
+  max-width: 1320px;
+  margin: 0 auto;
+  border-top: var(--border);
+  padding: var(--space-lg) var(--space-md);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+.insight-bullet {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 5rem;
+  color: var(--lime);
+  line-height: 1;
+}
+.insight-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1.3;
+}
+.insight-text em { font-style: italic; color: var(--lime); font-weight: 400; }
+
+/* ─────────────────────────────────────────
+   NARRATIVE BREAK
+───────────────────────────────────────── */
+.narrative-break {
+  background: var(--lime);
+  padding: var(--space-xl) var(--space-md);
+  overflow: hidden;
+  position: relative;
+}
+.narrative-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+.narrative-quote {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  text-transform: uppercase;
+  color: var(--black);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.narrative-quote em {
+  font-style: italic;
+  display: block;
+  font-weight: 700;
+}
+.narrative-sub {
+  font-size: 1rem;
+  color: rgba(0,0,0,0.6);
+  line-height: 1.9;
+  border-left: 2px solid rgba(0,0,0,0.3);
+  padding-left: 1.25rem;
+  margin-bottom: var(--space-md);
+}
+.narrative-sub strong { color: var(--black); }
+.narrative-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: rgba(0,0,0,0.15);
+}
+.narrative-stat {
+  background: rgba(0,0,0,0.06);
+  padding: 1.25rem;
+  text-align: center;
+}
+.narrative-stat-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2.2rem;
+  color: var(--black);
+  display: block;
+  line-height: 1;
+}
+.narrative-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.5);
+  margin-top: 0.4rem;
+  display: block;
+}
+
+/* ─────────────────────────────────────────
+   PILLARS
+───────────────────────────────────────── */
+.pillars-wrap {
+  border-top: var(--border);
+  background: var(--black);
+}
+.pillars-inner { max-width: 1320px; margin: 0 auto; }
+
+.pillar-item {
+  display: grid;
+  grid-template-columns: 72px 260px 1fr;
+  border-bottom: var(--border);
+  min-height: 200px;
+  transition: background 0.25s;
+}
+.pillar-item:hover { background: var(--grey); }
+
+.pillar-index-col {
+  border-right: var(--border);
+  display: flex;
+  align-items: flex-start;
+  padding: var(--space-md);
+}
+.pillar-index {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.9rem;
+  color: var(--dim);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pillar-label-col {
+  border-right: var(--border);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.pillar-for-tag {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--dim);
+  color: var(--muted);
+  display: inline-block;
+  width: fit-content;
+  margin-bottom: 1rem;
+}
+.pillar-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+.pillar-name.lime { color: var(--lime); }
+
+.pillar-content-col {
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pillar-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+  color: var(--white);
+}
+.pillar-headline .hl { color: var(--lime); }
+
+.pillar-body {
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 640px;
+  margin-bottom: 1.25rem;
+}
+
+.pillar-callout {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: var(--lime);
+  letter-spacing: 0.03em;
+}
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--grey3);
+  color: var(--muted);
+}
+
+/* Timeline */
+.timeline {
+  margin-top: 1.5rem;
+  border: var(--border);
+}
+.tl-step {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  border-bottom: var(--border);
+}
+.tl-step:last-child { border-bottom: none; }
+.tl-phase {
+  border-right: var(--border);
+  padding: 1rem;
+  background: var(--grey);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.tl-months {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.tl-phase-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-top: 0.25rem;
+  letter-spacing: 0.05em;
+}
+.tl-items { padding: 1rem 1.25rem; }
+.tl-item {
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding: 0.25rem 0;
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.tl-item::before {
+  content: '→';
+  color: var(--lime);
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+.tl-step.final { border: 1px solid var(--lime); }
+.tl-step.final .tl-phase { background: rgba(202,255,0,0.06); }
+.tl-step.final .tl-items { background: rgba(202,255,0,0.03); }
+
+/* ─────────────────────────────────────────
+   CULTURE
+───────────────────────────────────────── */
+.culture-wrap {
+  background: var(--grey);
+  border-top: var(--border);
+}
+.culture-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.culture-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: var(--border);
+}
+
+.culture-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.culture-body {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.9;
+  align-self: end;
+}
+
+.culture-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: var(--border);
+  margin-bottom: var(--space-md);
+}
+.culture-card {
+  background: var(--black);
+  padding: 2rem;
+  transition: background 0.2s;
+}
+.culture-card:hover { background: var(--grey2); }
+
+.culture-card-icon {
+  font-size: 1.5rem;
+  margin-bottom: 1.25rem;
+  display: block;
+}
+.culture-card-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  color: var(--white);
+}
+.culture-card-body {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* Week schedule */
+.schedule-card {
+  border: var(--border);
+  background: var(--black);
+  padding: 2rem;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3rem;
+}
+.schedule-title {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 1.25rem;
+}
+.schedule-rows { display: flex; flex-direction: column; gap: 0; }
+.sched-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: var(--border);
+  font-size: 0.82rem;
+}
+.sched-row:last-child { border-bottom: none; }
+.sched-day { color: var(--muted); font-size: 0.75rem; }
+.sched-ev {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--lime);
+}
+
+.testimonial-q {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.testimonial-attr {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ─────────────────────────────────────────
+   STRATEGY
+───────────────────────────────────────── */
+.strategy-wrap { border-top: var(--border); background: var(--black); }
+.strategy-inner { max-width: 1320px; margin: 0 auto; padding: var(--space-xl) var(--space-md); }
+
+.strategy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: var(--border);
+  margin-top: var(--space-lg);
+}
+.strategy-card {
+  background: var(--black);
+  padding: 2.5rem;
+  transition: background 0.2s;
+  position: relative;
+}
+.strategy-card:hover { background: var(--grey); }
+
+.s-accent-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+}
+.strategy-card:nth-child(1) .s-accent-bar { background: var(--lime); }
+.strategy-card:nth-child(2) .s-accent-bar { background: #FF8C42; }
+.strategy-card:nth-child(3) .s-accent-bar { background: #8B5CF6; }
+
+.s-num {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 1.5rem;
+}
+.s-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.s-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.s-body {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+.kpi-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.kpi-item {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.kpi-item::before {
+  content: '';
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--lime);
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────
+   PROFILE
+───────────────────────────────────────── */
+.profile-wrap {
+  background: var(--grey);
+  border-top: var(--border);
+}
+.profile-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.profile-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: var(--border);
+  align-items: end;
+}
+
+.profile-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lime);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.profile-eyebrow::before {
+  content: '';
+  width: 1.5rem; height: 1px;
+  background: var(--lime);
+}
+
+.profile-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.profile-title span { color: var(--lime); }
+
+.profile-narrative {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 1.25rem;
+}
+.profile-narrative strong { color: var(--white); font-weight: 400; }
+
+.profile-closing {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--white);
+  padding: 1.5rem;
+  background: var(--black);
+  border-top: 2px solid var(--lime);
+  margin-top: var(--space-md);
+}
+
+/* Profile pillars */
+.profile-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: var(--border);
+  margin-bottom: var(--space-md);
+}
+.pp-card {
+  background: var(--black);
+  padding: 2rem;
+  transition: background 0.2s;
+}
+.pp-card:hover { background: var(--grey2); }
+.pp-icon {
+  font-size: 1.25rem;
+  margin-bottom: 1.25rem;
+  display: block;
+}
+.pp-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  color: var(--white);
+  letter-spacing: 0.03em;
+}
+.pp-body {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* KPI band */
+.kpi-band {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: var(--border);
+}
+.kpi-cell {
+  background: var(--black);
+  padding: 1.5rem;
+  text-align: center;
+  transition: background 0.2s;
+}
+.kpi-cell:hover { background: var(--grey2); }
+.kpi-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2.5rem;
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.kpi-label {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  line-height: 1.6;
+  display: block;
+}
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer {
+  border-top: var(--border);
+  background: var(--black);
+}
+.footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-brand {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.footer-meta {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-align: center;
+}
+.footer-note {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-align: right;
+}
+
+/* ─────────────────────────────────────────
+   HORIZONTAL RULE
+───────────────────────────────────────── */
+.big-rule {
+  max-width: 1320px;
+  margin: 0 auto var(--space-xl);
+  border: none;
+  border-top: 4px solid var(--lime);
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 900px) {
+  body { cursor: auto; }
+  .cursor { display: none; }
+  .nav-links { display: none; }
+  .hero-main { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 3rem 1.5rem; }
+  .empathy-intro { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem; }
+  .empathy-cols { grid-template-columns: 1fr; }
+  .empathy-col:first-child { border-right: none; border-bottom: var(--border); }
+  .empathy-col { padding: 2.5rem 1.5rem; }
+  .insight-strip { grid-template-columns: 1fr; gap: 1rem; padding: 2.5rem 1.5rem; }
+  .insight-bullet { font-size: 3rem; }
+  .narrative-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .pillar-item { grid-template-columns: 1fr; }
+  .pillar-index-col { display: none; }
+  .pillar-label-col { border-right: none; border-bottom: var(--border); padding: 1.5rem; }
+  .pillar-content-col { padding: 1.5rem; }
+  .culture-top { grid-template-columns: 1fr; gap: 1.5rem; }
+  .culture-grid { grid-template-columns: 1fr; }
+  .schedule-card { grid-template-columns: 1fr; gap: 2rem; }
+  .strategy-grid { grid-template-columns: 1fr; }
+  .profile-top { grid-template-columns: 1fr; gap: 2rem; }
+  .profile-pillars { grid-template-columns: 1fr; }
+  .kpi-band { grid-template-columns: 1fr 1fr; }
+  .section, .section-full, .culture-inner, .strategy-inner, .profile-inner { padding: 4rem 1.5rem; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer-note { text-align: center; }
+  .narrative-stats { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+
+<!-- ══════════════════════════════
+     NAV
+══════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-brand">S2GRUPO</div>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#pillars">Pilares</a></li>
+    <li><a href="#cultura">Cultura</a></li>
+    <li><a href="#strategy">Estrategia</a></li>
+    <li><a href="#perfil">Consultor</a></li>
+  </ul>
+  <a href="#pillars" class="nav-cta">Ver propuesta</a>
+</nav>
+
+<!-- ══════════════════════════════
+     HERO
+══════════════════════════════ -->
+<section class="hero" id="top">
+
+  <!-- Ticker -->
+  <div class="hero-ticker">
+    <div class="hero-ticker-track">
+      <!-- track duplicated for seamless loop -->
+      <span class="hero-ticker-item">Soberanía Técnica</span>
+      <span class="hero-ticker-item">Valencia · LATAM · EU</span>
+      <span class="hero-ticker-item">Ciberseguridad de impacto real</span>
+      <span class="hero-ticker-item">+24 años en operaciones críticas</span>
+      <span class="hero-ticker-item">Talent Strategy 2025</span>
+      <span class="hero-ticker-item">by Esteban López</span>
+      <span class="hero-ticker-item">Soberanía Técnica</span>
+      <span class="hero-ticker-item">Valencia · LATAM · EU</span>
+      <span class="hero-ticker-item">Ciberseguridad de impacto real</span>
+      <span class="hero-ticker-item">+24 años en operaciones críticas</span>
+      <span class="hero-ticker-item">Talent Strategy 2025</span>
+      <span class="hero-ticker-item">by Esteban López</span>
+    </div>
+  </div>
+
+  <div class="hero-main">
+
+    <!-- Left -->
+    <div class="hero-left reveal">
+      <div class="hero-hook-label">
+        <span class="u-overline">Employer Brand Analysis · S2GRUPO</span>
+      </div>
+
+      <h1 class="hero-hook">
+        <span class="big-line">Crecemos</span>
+        <span class="lime-line">rápido.</span>
+        <span class="italic-line">¿Tu carrera</span>
+        <span class="big-line">también?</span>
+      </h1>
+
+      <p class="hero-sub">
+        Las empresas que retienen talento técnico no prometen un futuro brillante. <strong>Entregan el presente.</strong> Un análisis sobre cómo S2GRUPO puede transformar su percepción como empleador: de la opacidad corporativa a la soberanía técnica como promesa de marca real.
+      </p>
+
+      <div class="hero-bottom">
+        <div class="hero-byline">
+          <span style="display:block;">Employer Brand Strategy</span>
+          <span style="display:block;">Análisis por <span style="color:var(--muted);">Esteban López</span></span>
+          <span style="display:block;">Lead Service Designer · Brand Strategist</span>
+        </div>
+        <div class="hero-cta-group">
+          <a href="#pillars" class="btn-primary">Explorar</a>
+          <a href="#perfil" class="btn-ghost">→ Sobre el análisis</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: stat wall -->
+    <div class="hero-right reveal reveal-d2">
+      <div class="hero-stat-cell">
+        <span class="hero-stat-num">2.4K+</span>
+        <span class="hero-stat-label">Incidentes gestionados · 2024</span>
+      </div>
+      <div class="hero-stat-cell">
+        <span class="hero-stat-num">34%</span>
+        <span class="hero-stat-label">Rotación media Senior · Sector ES</span>
+      </div>
+      <div class="hero-stat-cell">
+        <span class="hero-stat-num">24M</span>
+        <span class="hero-stat-label">Fecha mental de caducidad del Junior</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     EMPATHY MAP
+══════════════════════════════ -->
+<div class="empathy-wrap" id="research">
+
+  <div class="empathy-intro">
+    <div class="reveal">
+      <div class="u-overline" style="margin-bottom:1.5rem;">01 · Investigación</div>
+      <h2 class="empathy-intro-title">
+        Mapa<br>de<br>Empatía
+      </h2>
+    </div>
+    <div class="reveal reveal-d2">
+      <p class="empathy-intro-body">
+        Antes de escribir una sola línea de copy, es necesario entender qué mueve realmente a cada perfil. No lo que dicen en las entrevistas. <strong>Lo que piensan a las 11PM cuando actualizan el CV.</strong> Dos perfiles, un enemigo común: la opacidad.
+      </p>
+    </div>
+  </div>
+
+  <div class="empathy-cols">
+
+    <!-- SOVEREIGN -->
+    <div class="empathy-col a reveal">
+      <span class="empathy-col-tag">Perfil A</span>
+      <h3 class="empathy-col-name">The Sovereign</h3>
+      <p class="empathy-col-role">Ingeniero Senior · 8–15 años · Ciberseguridad ofensiva / defensiva</p>
+
+      <div class="empathy-rows">
+        <div class="empathy-row">
+          <div class="empathy-row-key">Motivador Real</div>
+          <div class="empathy-row-val">No es el salario base. Es que su <strong>criterio técnico sea inapelable</strong>. El ego técnico como motor legítimo, no como defecto.</div>
+        </div>
+        <div class="empathy-row">
+          <div class="empathy-row-key">Frustración Nuclear</div>
+          <div class="empathy-row-val">El micromanagement que convierte decisiones técnicas en <strong>decisiones políticas</strong>. Traducir razonamiento a PowerPoint para que alguien sin contexto lo apruebe.</div>
+        </div>
+        <div class="empathy-row">
+          <div class="empathy-row-key">Miedo Profundo</div>
+          <div class="empathy-row-val"><strong>Obsolescencia técnica</strong> mientras gestiona tickets. Los de 28 dominan el stack que él debería liderar.</div>
+        </div>
+        <div class="empathy-row">
+          <div class="empathy-row-key">Deseo No Declarado</div>
+          <div class="empathy-row-val">Un "Consejo de Pares" donde la jerarquía sea <strong>técnica, no administrativa</strong>. "Principal" o "Distinguished", nunca "Manager".</div>
+        </div>
+      </div>
+
+      <div class="empathy-trigger">
+        <strong>Trigger de salida —</strong> Una decisión directiva que anula su recomendación técnica sin argumento sólido. "Al final lo decide negocio." Actualiza el CV. Silenciosamente.
+      </div>
+    </div>
+
+    <!-- APPRENTICE -->
+    <div class="empathy-col b reveal reveal-d2">
+      <span class="empathy-col-tag">Perfil B</span>
+      <h3 class="empathy-col-name">The Apprentice</h3>
+      <p class="empathy-col-role">Junior / Becario · 0–3 años · Nativo digital, autodidacta</p>
+
+      <div class="empathy-rows">
+        <div class="empathy-row">
+          <div class="empathy-row-key">Motivador Real</div>
+          <div class="empathy-row-val">Un <strong>"Master pagado"</strong> con horizonte real. No ser carne de soporte N1 permanente. Aprender en condiciones de proyecto real.</div>
+        </div>
+        <div class="empathy-row">
+          <div class="empathy-row-key">Frustración Nuclear</div>
+          <div class="empathy-row-val">Sentirse en el Help Desk indefinidamente. <strong>Nadie con tiempo de mentorizar.</strong> Seniors ocupados, sin transferencia técnica real.</div>
+        </div>
+        <div class="empathy-row">
+          <div class="empathy-row-key">Miedo Profundo</div>
+          <div class="empathy-row-val">Gastar 2 años formando músculo para que otro <strong>se lleve el proyecto interesante</strong>. "Plan de carrera" como frase sin documento detrás.</div>
+        </div>
+        <div class="empathy-row">
+          <div class="empathy-row-key">Deseo No Declarado</div>
+          <div class="empathy-row-val">Un mentor real asignado por <strong>afinidad técnica</strong>, no por protocolo. Cultura antes que salario. Valencia, flexibilidad, equipo con química.</div>
+        </div>
+      </div>
+
+      <div class="empathy-trigger">
+        <strong>Trigger de salida —</strong> La primera vez que un proyecto interesante se lo llevan los Seniors sin ofrecerle participación. "Eso no es para tu nivel todavía." Aplica a la startup. Por si acaso.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="insight-strip reveal">
+    <div class="insight-bullet">⚡</div>
+    <p class="insight-text">
+      Ambos perfiles comparten un enemigo común: <em>la opacidad.</em> La propuesta de valor debe ser radical en un único concepto: transparencia como cultura operativa, no como eslogan.
+    </p>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════
+     NARRATIVE BREAK
+══════════════════════════════ -->
+<div class="narrative-break">
+  <div class="narrative-inner">
+    <div class="reveal">
+      <div class="u-overline" style="color:rgba(0,0,0,0.4); margin-bottom:1.5rem;">
+        <span style="background:rgba(0,0,0,0.2); width:1.5rem; height:1px; display:block;"></span>
+        02 · El Gancho Emocional
+      </div>
+      <h2 class="narrative-quote">
+        Cada vez<br>que un hospital
+        <em>sigue a las 3AM,</em>
+        hay alguien en
+        Valencia despierto.
+      </h2>
+    </div>
+    <div class="reveal reveal-d2">
+      <p class="narrative-sub">
+        La ciberseguridad no es tecnología. Es la infraestructura invisible que mantiene en pie el estilo de vida que conocemos. <strong>No trabajamos para el aplauso. Trabajamos para que el mundo no se detenga.</strong>
+      </p>
+      <div class="narrative-stats">
+        <div class="narrative-stat">
+          <span class="narrative-stat-num">2.4K+</span>
+          <span class="narrative-stat-label">Incidentes<br>2024</span>
+        </div>
+        <div class="narrative-stat">
+          <span class="narrative-stat-num">24</span>
+          <span class="narrative-stat-label">Años<br>Operaciones críticas</span>
+        </div>
+        <div class="narrative-stat">
+          <span class="narrative-stat-num" style="font-size:1.3rem; padding-top:0.5rem;">ES · LATAM · EU</span>
+          <span class="narrative-stat-label">Alcance<br>desde Valencia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PILLARS
+══════════════════════════════ -->
+<div class="pillars-wrap" id="pillars">
+  <div class="pillars-inner">
+
+    <div style="padding: var(--space-xl) var(--space-md) var(--space-lg); border-bottom: var(--border);" class="reveal">
+      <div class="u-overline" style="margin-bottom:1.5rem;">03 · La Respuesta Racional</div>
+      <h2 class="section-title">Los Pilares<br>de Soberanía</h2>
+    </div>
+
+    <!-- PILLAR 01 -->
+    <div class="pillar-item reveal">
+      <div class="pillar-index-col">
+        <span class="pillar-index">Pilar 01</span>
+      </div>
+      <div class="pillar-label-col">
+        <div>
+          <span class="pillar-for-tag">Para el Senior</span>
+          <div class="pillar-name lime">Consejo de<br>Arquitectos</div>
+        </div>
+      </div>
+      <div class="pillar-content-col">
+        <div>
+          <h3 class="pillar-headline">"El criterio técnico no se vota. <span class="hl">Se ejerce."</span></h3>
+          <p class="pillar-body">El Consejo de Arquitectos no es un título honorífico. Es una estructura de gobernanza real: las decisiones sobre stack tecnológico y arquitectura las toman los perfiles técnicos más senior, con poder de veto documentado. Sin filtro de management intermedio.</p>
+          <div class="pillar-callout">Tu dominio de expertise es tu jurisdicción. Punto.</div>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Budget I+D propio</span>
+          <span class="tag">Portavoz externo</span>
+          <span class="tag">Veto técnico documentado</span>
+          <span class="tag">Comp. variable por impacto</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILLAR 02 -->
+    <div class="pillar-item reveal">
+      <div class="pillar-index-col">
+        <span class="pillar-index">Pilar 02</span>
+      </div>
+      <div class="pillar-label-col">
+        <div>
+          <span class="pillar-for-tag">Para el Senior</span>
+          <div class="pillar-name lime">Laboratorio<br>de Soberanía</div>
+        </div>
+      </div>
+      <div class="pillar-content-col">
+        <div>
+          <h3 class="pillar-headline">"20% del tiempo sin KPIs. <span class="hl">Con resultados."</span></h3>
+          <p class="pillar-body">Un bloque de tiempo estructurado y protegido —no negociable con proyectos de cliente— para investigación autónoma en áreas de frontera: threat intelligence, zero-day, IA aplicada a SOC. Los outputs se miden en CVEs, papers en Black Hat, herramientas open source.</p>
+          <div class="pillar-callout">Tu reputación técnica crece aquí. No la dejamos en la puerta.</div>
+        </div>
+        <div class="tag-row">
+          <span class="tag" style="color:var(--lime);border-color:var(--lime);">CVEs publicados</span>
+          <span class="tag">Papers · Black Hat</span>
+          <span class="tag">Open Source firmado</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILLAR 03 -->
+    <div class="pillar-item reveal">
+      <div class="pillar-index-col">
+        <span class="pillar-index">Pilar 03</span>
+      </div>
+      <div class="pillar-label-col">
+        <div>
+          <span class="pillar-for-tag" style="border-color:#FF8C42;color:#FF8C42;">Para el Junior</span>
+          <div class="pillar-name" style="color:#FF8C42;">Plan<br>"Clear Skies"</div>
+        </div>
+      </div>
+      <div class="pillar-content-col">
+        <div>
+          <h3 class="pillar-headline">"De becario a líder técnico <span class="hl">en 24 meses reales."</span></h3>
+          <p class="pillar-body">Un contrato de crecimiento mutuo con hitos verificables. Para quien ha escuchado "plan de carrera" como promesa vacía y esta vez quiere verlo en papel, con fechas, responsables y consecuencias.</p>
+        </div>
+        <div class="timeline">
+          <div class="tl-step">
+            <div class="tl-phase">
+              <span class="tl-months">Mes 01–03</span>
+              <span class="tl-phase-name">Integration</span>
+            </div>
+            <div class="tl-items">
+              <div class="tl-item">Mentor por afinidad técnica, no por protocolo</div>
+              <div class="tl-item">Proyectos reales en modo shadow + acción</div>
+              <div class="tl-item">Evaluación 360: tú nos evalúas a nosotros también</div>
+            </div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-phase">
+              <span class="tl-months">Mes 04–09</span>
+              <span class="tl-phase-name">Ownership</span>
+            </div>
+            <div class="tl-items">
+              <div class="tl-item">Ownership de un componente técnico en producción</div>
+              <div class="tl-item">Reunión de cliente con voz propia</div>
+              <div class="tl-item">Primera certificación cofinanciada al 100%</div>
+            </div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-phase">
+              <span class="tl-months">Mes 10–18</span>
+              <span class="tl-phase-name">Leadership Seeds</span>
+            </div>
+            <div class="tl-items">
+              <div class="tl-item">Mentorización de siguiente generación de becarios</div>
+              <div class="tl-item">Participación en proceso de hiring técnico</div>
+              <div class="tl-item">Evaluación para Consejo de Arquitectos Junior</div>
+            </div>
+          </div>
+          <div class="tl-step final">
+            <div class="tl-phase">
+              <span class="tl-months">Mes 19–24</span>
+              <span class="tl-phase-name" style="color:var(--lime);">Clear Skies</span>
+            </div>
+            <div class="tl-items">
+              <div class="tl-item">Specialist o Technical Lead con autonomía de proyecto</div>
+              <div class="tl-item">Compensación revisada y revisada a fondo</div>
+              <div class="tl-item" style="color:var(--lime); font-style:italic;">Si en 24M esto no ocurre, el fallo es nuestro. Lo reconoceremos.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     CULTURE
+══════════════════════════════ -->
+<div class="culture-wrap" id="cultura">
+  <div class="culture-inner">
+
+    <div class="culture-top reveal">
+      <div>
+        <div class="u-overline" style="margin-bottom:1.5rem;">04 · Cultura BrandOnOff</div>
+        <h2 class="culture-title">
+          Los 0s y 1s<br>
+          <span style="color:var(--lime);">y la luz</span><br>
+          de Valencia
+        </h2>
+      </div>
+      <div>
+        <p class="culture-body" style="margin-bottom:1.25rem;">
+          Trabajamos en uno de los sectores más tensos del mundo. Por eso vivimos en una de las ciudades más luminosas de Europa. No como marketing. Como estrategia operativa.
+        </p>
+        <p class="culture-body">
+          Un analista quemado toma peores decisiones. No vendemos "flexibilidad" como si fuera un favor. La construimos como política.
+        </p>
+      </div>
+    </div>
+
+    <div class="culture-grid reveal">
+      <div class="culture-card">
+        <span class="culture-card-icon">⚖️</span>
+        <h3 class="culture-card-title">Modelo Híbrido Real</h3>
+        <p class="culture-card-body">Presencialidad diseñada para colaboración, no para control. Jornada intensiva viernes. Horario de verano real. Nadie te mira raro si te vas a las 6PM.</p>
+      </div>
+      <div class="culture-card">
+        <span class="culture-card-icon">🌍</span>
+        <h3 class="culture-card-title">Integración Expat</h3>
+        <p class="culture-card-body">Protocolo real de reubicación: apoyo en vivienda, buddy cultural 3 meses, red de contactos locales. Nuestra responsabilidad no termina en la firma del contrato.</p>
+      </div>
+      <div class="culture-card">
+        <span class="culture-card-icon">🧠</span>
+        <h3 class="culture-card-title">Salud Mental como KPI</h3>
+        <p class="culture-card-body">Un equipo sin vida social pierde perspectiva. Un perfil quemado es un riesgo operativo, no un héroe. La desconexión está en agenda, no en el handbook.</p>
+      </div>
+    </div>
+
+    <div class="schedule-card reveal">
+      <div>
+        <div class="schedule-title">Semana tipo en S2GRUPO</div>
+        <div class="schedule-rows">
+          <div class="sched-row">
+            <span class="sched-day">Lun – Mié</span>
+            <span class="sched-ev">Deep Work</span>
+          </div>
+          <div class="sched-row">
+            <span class="sched-day">Mar 18:00</span>
+            <span class="sched-ev">CTF Team Interno</span>
+          </div>
+          <div class="sched-row">
+            <span class="sched-day">Jue</span>
+            <span class="sched-ev">Research Open Hour</span>
+          </div>
+          <div class="sched-row">
+            <span class="sched-day">Vie 14:00</span>
+            <span class="sched-ev" style="color:var(--lime);">Fin. Sin debate.</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="schedule-title">Testimonio interno</div>
+        <p class="testimonial-q">"Vine de Madrid convencida de que Valencia era un paso atrás. A los 6 meses lideré mi primer red team en solitario. Eso no me había pasado en 3 años allí."</p>
+        <div class="testimonial-attr">Threat Intelligence Analyst · S2GRUPO · 2 años en el equipo</div>
+      </div>
+
+      <div>
+        <div class="schedule-title">Protocolo expat</div>
+        <div class="schedule-rows">
+          <div class="sched-row"><span class="sched-day">Paso 01</span><span style="font-size:0.75rem;color:var(--muted);">Apoyo en búsqueda de vivienda</span></div>
+          <div class="sched-row"><span class="sched-day">Paso 02</span><span style="font-size:0.75rem;color:var(--muted);">Buddy cultural · 3 meses</span></div>
+          <div class="sched-row"><span class="sched-day">Paso 03</span><span style="font-size:0.75rem;color:var(--muted);">Red de contactos locales</span></div>
+          <div class="sched-row"><span class="sched-day">Paso 04</span><span style="font-size:0.75rem;color:var(--muted);">Check-in M1 · M3 · M6</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     STRATEGY
+══════════════════════════════ -->
+<div class="strategy-wrap" id="strategy">
+  <div class="strategy-inner">
+
+    <div class="reveal">
+      <div class="u-overline" style="margin-bottom:1.5rem;">05 · Líneas Estratégicas</div>
+      <h2 class="section-title" style="max-width:700px;">Reconstruir la percepción desde la verdad</h2>
+    </div>
+
+    <div class="strategy-grid reveal">
+
+      <div class="strategy-card">
+        <div class="s-accent-bar"></div>
+        <div class="s-num">Línea 01</div>
+        <h3 class="s-title">Glassdoor<br>Truth Audit</h3>
+        <div class="s-subtitle">Escuchar antes de publicar</div>
+        <p class="s-body">Entrevistas anónimas con empleados de 1–3 años. Mapear la brecha entre lo que la empresa cree que ofrece y lo que el equipo experimenta. Responder reseñas negativas sin defender a la empresa: explicando qué ha cambiado, con fecha y nombre de la iniciativa.</p>
+        <div class="kpi-list">
+          <div class="kpi-item">Ratio reseñas positivas 90d</div>
+          <div class="kpi-item">Score "Oportunidades de carrera"</div>
+          <div class="kpi-item">NPS interno anual</div>
+        </div>
+      </div>
+
+      <div class="strategy-card">
+        <div class="s-accent-bar"></div>
+        <div class="s-num">Línea 02</div>
+        <h3 class="s-title">Technical<br>Voice Program</h3>
+        <div class="s-subtitle">Los empleados como portavoces técnicos</div>
+        <p class="s-body">5–8 perfiles técnicos con predisposición comunicativa, infraestructura real, tiempo protegido en agenda. Contenido no corporativo: análisis de vulnerabilidades, postmortems anonimizados, posicionamiento técnico. Un paper firmado por un engineer vale 50× más que un post de contratación.</p>
+        <div class="kpi-list">
+          <div class="kpi-item">Alcance orgánico técnico vs. corporativo</div>
+          <div class="kpi-item">Candidaturas inbound desde LinkedIn</div>
+        </div>
+      </div>
+
+      <div class="strategy-card">
+        <div class="s-accent-bar"></div>
+        <div class="s-num">Línea 03</div>
+        <h3 class="s-title">Clear Skies<br>Public Ledger</h3>
+        <div class="s-subtitle">Transparencia como ventaja competitiva</div>
+        <p class="s-body">Publicar el framework Clear Skies como página web rastreable —no un PDF—. Con hitos reales y casos documentados. Informe trimestral: cuántos perfiles han avanzado, qué certificaciones se han financiado. La accountability pública obliga a cumplir lo prometido.</p>
+        <div class="kpi-list">
+          <div class="kpi-item">Tasa de finalización del programa</div>
+          <div class="kpi-item">Rotación 0–3 años</div>
+          <div class="kpi-item">NPS del programa trimestral</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PROFILE
+══════════════════════════════ -->
+<div class="profile-wrap" id="perfil">
+  <div class="profile-inner">
+
+    <div class="profile-top">
+      <div class="reveal">
+        <div class="profile-eyebrow">Para qué estoy aquí</div>
+        <h2 class="profile-title">
+          La intersección<br>
+          que este proyecto<br>
+          <span>necesita.</span>
+        </h2>
+      </div>
+      <div class="reveal reveal-d2">
+        <p class="profile-narrative">
+          Hay una razón por la que los proyectos de employer branding fracasan incluso cuando tienen presupuesto y buenas intenciones: los encarga alguien que sabe de marca, <em>o</em> alguien que sabe de RRHH, pero casi nunca alguien que domina simultáneamente ambos lenguajes <strong>y además entiende el negocio subyacente.</strong>
+        </p>
+        <p class="profile-narrative">
+          Mi camino no fue lineal. Pasé por ventas, comunicación, análisis de personas y gestión de marca antes de entender que <strong>todas esas disciplinas tienen el mismo núcleo:</strong> comprender qué mueve a alguien a elegir, quedarse o marcharse. Ese tránsito entre mundos no fue un desvío. Fue la formación.
+        </p>
+        <p class="profile-narrative">
+          Hoy no vendo creatividad ni consultoría de RRHH. <strong>Vendo la brecha entre ambas cosas:</strong> la capacidad de leer un dato de rotación del 34% y saber exactamente qué tipo de autonomía estructural —no de salario— lo está causando. De escuchar una reseña de Glassdoor y extraer el insight de producto detrás de la queja emocional. De escribir un headline que active el ego técnico de un ingeniero que ha descartado mil ofertas en tres segundos.
+        </p>
+        <div class="profile-closing">
+          Eso es exactamente lo que este proyecto necesita.<br>
+          Y es exactamente lo que este enfoque ofrece.
+        </div>
+      </div>
+    </div>
+
+    <div class="u-overline reveal" style="margin-bottom:var(--space-md);">Tres disciplinas. Una visión holística.</div>
+
+    <div class="profile-pillars reveal">
+      <div class="pp-card">
+        <span class="pp-icon">📊</span>
+        <div class="pp-name">Visión de Negocio</div>
+        <p class="pp-body">Cada Senior que se va tiene un coste de reposición de 1.5–2× su salario anual. Los KPIs de rotación no son métricas de RRHH. Son métricas de negocio. Ese número es el punto de partida de cualquier estrategia con credibilidad.</p>
+      </div>
+      <div class="pp-card">
+        <span class="pp-icon">✍️</span>
+        <div class="pp-name">Creatividad Disruptiva</div>
+        <p class="pp-body">El storytelling no es decoración. Es arquitectura de decisión. Un relato bien construido activa el sistema límbico antes de que el racional intervenga. El copy de una oferta tiene el mismo impacto que la oferta económica.</p>
+      </div>
+      <div class="pp-card">
+        <span class="pp-icon">🔍</span>
+        <div class="pp-name">EVP desde la Verdad</div>
+        <p class="pp-body">Una EVP que no parte de la experiencia real del empleado no es una EVP. Es marketing interno que el equipo desacredita en privado. La reconstrucción de marca empieza por escuchar lo que nadie quiere oír.</p>
+      </div>
+    </div>
+
+    <div class="kpi-band reveal" style="margin-top:1px;">
+      <div class="kpi-cell">
+        <span class="kpi-num" style="color:var(--lime);">1.5–2×</span>
+        <span class="kpi-label">Coste de reposición<br>de un Senior</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-num" style="color:#FF8C42;">3s</span>
+        <span class="kpi-label">Para decidir si una oferta<br>merece atención</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-num" style="color:#8B5CF6;">50×</span>
+        <span class="kpi-label">Impacto contenido<br>técnico vs. corporativo</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-num" style="color:var(--red);">0</span>
+        <span class="kpi-label">EVPs creíbles construidas<br>sin escuchar al empleado</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     FOOTER
+══════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">S2GRUPO</div>
+    <div class="footer-meta">
+      Employer Brand Analysis · Versión 1.0 · 2025<br>
+      Soberanía Técnica como promesa de marca real
+    </div>
+    <div class="footer-note">
+      Análisis por Esteban López<br>
+      Lead Service Designer · Brand Strategist
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════
+     SCRIPTS
+══════════════════════════════ -->
+<script>
+/* Custom cursor */
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+});
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+});
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  io.observe(el);
+});
+
+/* Pillar hover cursor accent */
+document.querySelectorAll('.pillar-item').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+});
+</script>
+
+</body>
+</html>
